@@ -1,11 +1,11 @@
 package org.exoplatform.addons.saml.extensions;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doAnswer;
@@ -49,6 +49,7 @@ import org.junit.jupiter.api.Test;
 
 import jakarta.servlet.ServletOutputStream;
 import jakarta.servlet.WriteListener;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 public class SamlServiceProviderAuthenticatorTest {
@@ -190,7 +191,7 @@ public class SamlServiceProviderAuthenticatorTest {
   }
 
   @Test
-  public void theParentValveRestoresTheTargetThroughTheHookBeforeItReadsTheAnswer() {
+  public void theParentValveRestoresTheTargetThroughTheHookBeforeItReadsTheAnswer() throws IOException {
     String id = valve.rememberTarget(requestOfTheUser(mock(Session.class), "GET", "/portal/dologin", "initialURI=/portal/dw/tasks"));
     // a session that keeps its notes, like Tomcat's
     Map<String, Object> notes = new HashMap<>();
@@ -202,9 +203,11 @@ public class SamlServiceProviderAuthenticatorTest {
     Context context = mock(Context.class);
     when(request.getContext()).thenReturn(context);
 
-    // the parent valve asks matchRequest first, then reads the answer, which a mock request cannot give: only the
-    // order matters
-    assertThrows(RuntimeException.class, () -> valve.authenticateThroughTheParent(request, mock(Response.class)));
+    // the parent valve asks matchRequest first, then reads the answer, and refuses the one of this request, which it
+    // cannot read: only the order matters
+    Response response = mock(Response.class);
+    assertFalse(valve.authenticateThroughTheParent(request, response));
+    verify(response).sendError(HttpServletResponse.SC_FORBIDDEN);
 
     assertEquals("/portal/dologin?initialURI=/portal/dw/tasks", valve.redirectOf(newSession));
   }

@@ -33,6 +33,10 @@ gatein.sso.picketlink.keystorepass=SP_KEYSTORE_PASS
 # WARNING: This bundled keystore is only for testing purposes. You should generate and use your own keystore!
 gatein.sso.picketlink.keystore=${exo.conf.dir}/saml2/jbid_test_keystore.jks
 ```
+The SAML configuration is read from `$PLATFORM_HOME/gatein/conf/saml2/picketlink-sp.xml`, which the addon installs. To use another file, add its path:
+```
+gatein.sso.saml.config.file=${exo.conf.dir}/saml2/my-picketlink-sp.xml
+```
 Note: The following properties values must be configured
 ```
 IDP_SAML_ENDPOINT: Saml IDP Endpoint: Example, http://idp.com/saml

@@ -45,6 +45,12 @@ The SAML configuration is read from `saml2/picketlink-sp.xml` of the configurati
 ```
 gatein.sso.saml.config.file=${exo.conf.dir}/saml2/my-picketlink-sp.xml
 ```
+- Optional property of $PLATFORM_HOME/gatein/conf/exo.properties
+
+| Property | Description | Default |
+|----|----|----|
+| `gatein.sso.saml.backchannel.logout.enabled` | Set to `true` to accept back-channel logout requests at the service provider | `false` |
+
 - Start eXo Platform with
 ```
 cd $PLATFORM_HOME

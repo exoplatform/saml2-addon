@@ -41,6 +41,10 @@ IDP_SIGNING_ALIAS: Certificate Alias in selected Keystore file, Example: idpalia
 IDP_SIGNING_KEY_PASS: Certificates Keystore Password, Example: test123
 IDP_KEYSTORE_PASS: SSL Keystore Password, Example: store123
 ```
+The SAML configuration is read from `saml2/picketlink-sp.xml` of the configuration directory (`exo.conf.dir`, `$PLATFORM_HOME/gatein/conf` by default). The addon installs this file and its test keystore in `$PLATFORM_HOME/gatein/conf/saml2`: with another `EXO_CONF_DIR`, copy that `saml2` directory there. To use another file, add its path:
+```
+gatein.sso.saml.config.file=${exo.conf.dir}/saml2/my-picketlink-sp.xml
+```
 - Start eXo Platform with
 ```
 cd $PLATFORM_HOME

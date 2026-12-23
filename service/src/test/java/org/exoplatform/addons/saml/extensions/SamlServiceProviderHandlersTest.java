@@ -18,8 +18,9 @@ import org.w3c.dom.NodeList;
 
 /**
  * Pins the handlers of the service provider configuration that the add-on
- * ships (the packaging module), and their order: the handlers run in the
- * order of the file.
+ * ships (the packaging module), and their order in the file. The signature
+ * validation handlers run first whatever that order; the other handlers run in
+ * the order of the file.
  */
 public class SamlServiceProviderHandlersTest {
 

@@ -19,6 +19,8 @@
 
   <Handlers xmlns="urn:picketlink:identity-federation:handler:config:2.1">
     <Handler
+        class="org.picketlink.identity.federation.web.handlers.saml2.SAML2SignatureValidationHandler"/>
+    <Handler
         class="org.gatein.sso.agent.saml.PortalSAML2LogOutHandler"/>
     <Handler
         class="org.exoplatform.addons.saml.extensions.SAML2ExtendedAuthenticationHandler">
@@ -36,8 +38,6 @@
       <Option Key="SIGN_METHOD" Value="${gatein.sso.sp.sign.method::http://www.w3.org/2001/04/xmldsig-more#rsa-sha256}"/>
       <Option Key="SIGN_DIGEST" Value="${gatein.sso.sp.sign.digest::http://www.w3.org/2001/04/xmlenc#sha256}"/>
     </Handler>
-    <Handler
-        class="org.picketlink.identity.federation.web.handlers.saml2.SAML2SignatureValidationHandler"/>
 
   </Handlers>
 

@@ -45,6 +45,13 @@ The SAML configuration is read from `saml2/picketlink-sp.xml` of the configurati
 ```
 gatein.sso.saml.config.file=${exo.conf.dir}/saml2/my-picketlink-sp.xml
 ```
+- Optional properties of $PLATFORM_HOME/gatein/conf/exo.properties
+
+| Property | Description | Default |
+|----|----|----|
+| `gatein.sso.saml.backchannel.logout.enabled` | Set to `true` to accept back-channel logout requests at the service provider. A logout request marked as back-channel is then processed without its signature checked, since identity providers such as PicketLink send it unsigned, so it is accepted only from the addresses listed in the next property | `false` |
+| `gatein.sso.saml.backchannel.logout.allowed.addresses` | Comma-separated IP address literals of the identity provider, no host names, no ranges. Empty means every back-channel logout is refused. The platform's Tomcat ships `RemoteIpValve`, so restrict its `internalProxies` to your real reverse proxies before enabling the back-channel logout (see *Client address* in the notes of the next section) | empty |
+
 - Start eXo Platform with
 ```
 cd $PLATFORM_HOME
